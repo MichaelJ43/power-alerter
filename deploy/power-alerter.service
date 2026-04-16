@@ -1,0 +1,17 @@
+[Unit]
+Description=Dual-sensor power status alerter
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=poweralerter
+Group=gpio
+WorkingDirectory=/opt/power-alerter
+EnvironmentFile=-/etc/power-alerter.env
+ExecStart=/opt/power-alerter/venv/bin/uvicorn power_alerter.app:app --host 0.0.0.0 --port 8080
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
